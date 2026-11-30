@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193e50">
+  <meta name="description" content="SafePass is an Austin youth resource guide for housing, food, school support, safety and transportation.">
+  <title>SafePass Austin | Youth resource guide</title>
+  <link rel="preconnect" href="https://maps.google.com">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guidance.css">
+  <link rel="stylesheet" href="interactions.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to resources</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="SafePass home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4 34 10v10c0 9-5.7 14-14 17C11.7 34 6 29 6 20V10L20 4Z"/><path d="m13 20 5 5 10-11"/></svg></span>
+      <span><strong>SafePass</strong><small>Austin youth resource guide</small></span>
+    </a>
+    <a class="header-call" href="#safety"><span aria-hidden="true">☎</span> Call for help</a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A pocket guide for your next step</p>
+        <h1 id="hero-title">You don’t have to figure it all out alone.</h1>
+        <p class="hero-lede">Staying with friends? Moving between houses? Worried about where you’ll sleep next week? You don’t have to wait until you’re on the streets to ask for help.</p>
+        <div class="hero-actions"><a class="button button-light" href="#resources">Find a resource</a><a class="text-link" href="#safety">Get help now</a></div>
+      </div>
+      <aside class="hero-note"><span class="note-icon" aria-hidden="true">✦</span><strong>Need a more stable place to stay?</strong><p>Even if you have somewhere to sleep tonight, you can still ask for housing assistance. You can explore options before your current living arrangement ends.</p></aside>
+    </section>
+
+    <section class="trust-strip" aria-label="SafePass guidance">
+      <article><span class="strip-icon" aria-hidden="true">◎</span><p><strong>Your school may be able to help.</strong><br>If you’re staying with other people because you don’t have stable housing, you may qualify for extra support at school.</p></article>
+      <article><span class="strip-icon" aria-hidden="true">♡</span><p><strong>Help should come without strings attached.</strong><br>Someone offering food, money, a ride or a place to stay should never pressure you into sexual activity or threaten your safety.</p></article>
+    </section>
+
+    <section class="resources-section" id="resources" aria-labelledby="resources-title">
+      <div class="section-heading"><div><p class="eyebrow">Austin, Texas</p><h2 id="resources-title">Find support near you</h2><p>Your next step starts here. Choose a topic or search the resource cards. Call ahead when the card asks you to confirm details.</p></div></div>
+      <div class="resource-tools">
+        <label class="search-box"><span class="sr-only">Search resources</span><span aria-hidden="true">⌕</span><input id="resource-search" type="search" placeholder="Search services, streets, or needs" autocomplete="off"></label>
+        <div class="filters" role="group" aria-label="Filter resources by category">
+          <button class="filter active" type="button" data-filter="all" aria-pressed="true">All resources</button>
+          <button class="filter" type="button" data-filter="housing" aria-pressed="false">Housing</button>
+          <button class="filter" type="button" data-filter="food" aria-pressed="false">Food</button>
+          <button class="filter" type="button" data-filter="basic" aria-pressed="false">Basic needs</button>
+          <button class="filter" type="button" data-filter="school" aria-pressed="false">School &amp; youth</button>
+          <button class="filter" type="button" data-filter="transport" aria-pressed="false">Transportation</button>
+        </div>
+      </div>
+      <p class="results-count" id="results-count" aria-live="polite"></p>
+      <div class="resource-grid" id="resource-grid"></div>
+      <p class="empty-state" id="empty-state" hidden>No matching resources. Try a different word or category.</p>
+    </section>
+
+    <details class="guidance-disclosure">
+      <summary><span class="guidance-summary-icon" aria-hidden="true">+</span><span class="guidance-summary-copy"><strong>More ways to get support</strong><small>Housing, everyday needs and school</small></span><span class="guidance-summary-action"><span id="guidance-action">Tap to expand</span><span class="guidance-chevron" aria-hidden="true"></span></span></summary>
+      <section class="guidance-grid" aria-label="More ways to start">
+        <article class="guidance-card guidance-start"><p class="eyebrow">Where to start</p><h2>Ask about your options.</h2><p>LifeWorks Austin offers youth housing and support. Austin ISD Project HELP offers housing-related school assistance.</p><p>Ask about emergency shelter, housing stability, and other safe living options. See the resource map for locations and contact information.</p></article>
+        <article class="guidance-card guidance-needs"><p class="eyebrow">Help may be available for</p><h2>Everyday needs</h2><p>Meals and groceries; clothing and hygiene supplies; showers and laundry; school supplies.</p><p>Check the resource map for nearby organizations and their requirements.</p></article>
+        <article class="guidance-card guidance-school"><p class="eyebrow">Ask your school counselor about</p><h2>School support</h2><p>Staying enrolled; transportation to school; school supplies and basic needs; connections to housing assistance.</p><p>Ask to speak with your school’s homeless education liaison or Project HELP representative. You can start by asking about your options.</p></article>
+      </section>
+    </details>
+
+    <section class="map-section" id="map" aria-labelledby="map-title">
+      <div class="map-heading"><div><p class="eyebrow">Plan how to get there</p><h2 id="map-title">Map &amp; transportation</h2><p>Choose a listed location to preview it on the map, then open directions. Check route times and allow extra time for your first visit.</p></div><div class="transit-badge"><span aria-hidden="true">▣</span><strong>18 &amp; under ride free on CapMetro</strong><small>K–12 students can show a valid student ID when boarding.</small></div></div>
+      <div class="map-layout">
+        <div class="map-controls"><label for="map-location">Choose a location</label><select id="map-location"></select><div class="map-details" id="map-details" aria-live="polite"></div><a class="button button-dark" id="directions-link" href="https://www.google.com/maps" target="_blank" rel="noopener">Open directions</a><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Austin%2C%20Texas" target="_blank" rel="noopener">Open map in Google Maps</a></div>
+        <div class="map-frame-wrap"><iframe id="map-frame" title="Map preview of selected SafePass resource" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Austin%2C%20Texas&amp;output=embed"></iframe></div>
+      </div>
+      <div class="map-tips"><h3>Tips for getting there</h3><ul><li>If possible, use the CapMetro website or app to plan your trip.</li><li>Look for bus stop signs along major streets.</li><li>Check route times and allow extra time for your first visit.</li></ul><p><strong>Don’t have a student ID?</strong> Ask CapMetro about getting a student transit ID. Trip planning: <a href="tel:5124741200">512-474-1200</a> · <a href="https://www.capmetro.org/" target="_blank" rel="noopener">capmetro.org</a></p></div>
+    </section>
+
+    <section class="conversation" aria-labelledby="conversation-title">
+      <div class="conversation-copy"><p class="eyebrow">You can ask how a service works</p><h2 id="conversation-title">Not sure what to say?</h2><p>You can ask questions before sharing personal details. Choose a card, tap it to flip, or use Previous and Next.</p></div>
+      <div class="flashcard-zone">
+        <button class="flashcard" id="prompt-card" type="button" aria-pressed="false" aria-label="Flip card">
+          <span class="flashcard-inner">
+            <span class="flashcard-face flashcard-front"><span class="card-title" id="prompt-title"></span><span class="card-copy" id="prompt-front"></span><span class="flip-hint">Tap to flip</span></span>
+            <span class="flashcard-face flashcard-back"><span class="card-title" id="prompt-back-kind">A reminder</span><span class="card-copy" id="prompt-back"></span><span class="flip-hint">Tap to return</span></span>
+          </span>
+        </button>
+        <div class="carousel-controls"><button class="carousel-button" id="prompt-previous" type="button">Previous</button><span id="prompt-count" aria-live="polite">1 of 8</span><button class="carousel-button" id="prompt-next" type="button">Next</button></div>
+        <div class="carousel-dots" id="prompt-dots" role="group" aria-label="Choose a prompt card"></div>
+      </div>
+    </section>
+
+    <section class="urgent" id="safety" aria-labelledby="safety-title">
+      <div class="urgent-copy"><p class="eyebrow">Your safety matters</p><h2 id="safety-title">Need help right now?</h2><p>Reach out if someone is threatening you, controlling where you go, or pressuring you to do something sexual. You can ask for help even if you’re unsure about what’s happening.</p><strong>Immediate danger? <a href="tel:911">Call 911.</a></strong></div>
+      <div class="urgent-actions">
+        <a class="call-card" href="tel:5127352400"><span>LifeWorks Youth Emergency Shelter</span><strong>512-735-2400</strong><small>Call</small></a>
+        <a class="call-card" href="tel:5122677233"><span>The SAFE Alliance 24/7 SAFELine</span><strong>512-267-7233</strong><small>Call</small></a>
+        <a class="call-card" href="sms:+17378887233"><span>SAFELine text support</span><strong>737-888-7233</strong><small>Text</small></a>
+        <a class="call-card" href="tel:18007862929"><span>National Runaway Safeline</span><strong>1-800-RUNAWAY</strong><small>Call · 1-800-786-2929</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4 34 10v10c0 9-5.7 14-14 17C11.7 34 6 29 6 20V10L20 4Z"/><path d="m13 20 5 5 10-11"/></svg></span><span><strong>SafePass</strong><small>Austin youth resource guide</small></span></a><a href="#safety">Need help now? View safety contacts</a></footer>
+  <nav class="mobile-nav" aria-label="Quick navigation"><a href="#resources"><span aria-hidden="true">⌕</span>Resources</a><a href="#map"><span aria-hidden="true">⌖</span>Map</a><a href="#safety"><span aria-hidden="true">♡</span>Safety</a></nav>
+  <script src="app.js"></script>
+</body>
+</html>
