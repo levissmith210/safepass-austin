@@ -1,23 +1,23 @@
 const resources = [
   {id:'housing',category:'housing',title:'Housing Assistance',icon:'⌂',color:'#0e9f60',pale:'#e2f6ed',items:[
-    {name:'LifeWorks East / Youth Resource Center',address:'835 N. Pleasant Valley Rd.',phone:'512-735-2400',extra:'Resource center: 512-473-9125',hours:'Resource center: Mon–Thu, noon–4 PM (confirm)',help:'Housing referrals, youth support, meals, showers, clothing and hygiene. Confirm minimum age.'},
-    {name:'LifeWorks South',address:'3700 S. 1st St.',phone:'512-735-2400',hours:'Call ahead',help:'Connections to LifeWorks programs; confirm services at this site.'}
+    {id:'lifeworks-east',name:'LifeWorks East / Youth Resource Center',address:'835 N. Pleasant Valley Rd.',phone:'512-735-2400',extra:'Resource center: 512-473-9125',hours:'Resource center: Mon–Thu, noon–4 PM (confirm)',help:'Housing referrals, youth support, meals, showers, clothing and hygiene. Confirm minimum age.'},
+    {id:'lifeworks-south',name:'LifeWorks South',address:'3700 S. 1st St.',phone:'512-735-2400',hours:'Call ahead',help:'Connections to LifeWorks programs; confirm services at this site.'}
   ]},
   {id:'food',category:'food',title:'Food and Groceries',icon:'♨',color:'#d99b00',pale:'#fff4d2',items:[
-    {name:'Angel House Soup Kitchen',address:'908 E. Cesar Chavez St.',phone:'512-643-2327; 512-474-2666',phoneNote:'512-643-2327 is labeled “library listing”; the wallet calls 512-474-2666 older.',hours:'Lunch daily 11 AM–12:30 PM; breakfast varies',help:'Free meals; ask about showers and clothing.'},
-    {name:'Hope Food Pantry',address:'4001 Speedway',phone:'512-592-3171',phoneNote:'The number is labeled “library listing”.',hours:'Thu, Fri and first Sat, 9–10:30 AM',help:'Groceries; photo ID and proof of address requested.'},
-    {name:'St. Ignatius Martyr Food Pantry',address:'2303 Euclid Ave.',phone:'512-442-0226',hours:'Published hours differ; call first',help:'Food assistance; confirm registration and eligibility.'}
+    {id:'angel-house',name:'Angel House Soup Kitchen',address:'908 E. Cesar Chavez St.',phone:'512-643-2327; 512-474-2666',phoneNote:'512-643-2327 is labeled “library listing”; the wallet calls 512-474-2666 older.',hours:'Lunch daily 11 AM–12:30 PM; breakfast varies',help:'Free meals; ask about showers and clothing.'},
+    {id:'hope-food-pantry',name:'Hope Food Pantry',address:'4001 Speedway',phone:'512-592-3171',phoneNote:'The number is labeled “library listing”.',hours:'Thu, Fri and first Sat, 9–10:30 AM',help:'Groceries; photo ID and proof of address requested.'},
+    {id:'st-ignatius',name:'St. Ignatius Martyr Food Pantry',address:'2303 Euclid Ave.',phone:'512-442-0226',hours:'Published hours differ; call first',help:'Food assistance; confirm registration and eligibility.'}
   ]},
   {id:'basic',category:'basic',title:'Basic Needs & General Support',icon:'♡',color:'#ef5057',pale:'#fff0ef',items:[
-    {name:'Central Presbyterian Church',address:'200 E. 8th St.',phone:'512-472-2445',hours:'Thu morning; confirm exact hours',help:'Breakfast, hygiene supplies and clothing.'},
-    {name:'Manos de Cristo',address:'4911 Harmon Ave.',phone:'512-477-7454',hours:'Pantry Mon–Fri 8–11 AM; clothing Tue–Thu 8–11 AM',help:'Food and clothing; confirm ID requirements.'},
-    {name:'University United Methodist Church',address:'2409 Guadalupe St.',phone:'512-478-9387',hours:'Sat 8–9:30 AM',help:'Brunch, clothing and toiletries.'}
+    {id:'central-presbyterian',name:'Central Presbyterian Church',address:'200 E. 8th St.',phone:'512-472-2445',hours:'Thu morning; confirm exact hours',help:'Breakfast, hygiene supplies and clothing.'},
+    {id:'manos-de-cristo',name:'Manos de Cristo',address:'4911 Harmon Ave.',phone:'512-477-7454',hours:'Pantry Mon–Fri 8–11 AM; clothing Tue–Thu 8–11 AM',help:'Food and clothing; confirm ID requirements.'},
+    {id:'university-umc',name:'University United Methodist Church',address:'2409 Guadalupe St.',phone:'512-478-9387',hours:'Sat 8–9:30 AM',help:'Brunch, clothing and toiletries.'}
   ]},
   {id:'school',category:'school',title:'School & Youth Support',icon:'◇',color:'#6940b1',pale:'#f1ebff',items:[
-    {name:'Austin ISD Project HELP',address:'2613 Rogers Ave., Room 207',phone:'512-414-3690',hours:'Contact school or program',help:'School enrollment, transportation, meals and referrals for eligible housing-insecure students.'}
+    {id:'austin-isd-project-help',name:'Austin ISD Project HELP',address:'2613 Rogers Ave., Room 207',phone:'512-414-3690',hours:'Contact school or program',help:'School enrollment, transportation, meals and referrals for eligible housing-insecure students.'}
   ]},
   {id:'transport',category:'transport',title:'Transportation',icon:'▣',color:'#c41657',pale:'#ffe8f0',items:[
-    {name:'CapMetro Transit Store',address:'1705 Guadalupe St.',phone:'512-474-1200',hours:'Confirm before visiting',help:'Student transit IDs and trip information. Youth 18 and younger may ride free; confirm ID requirements.'}
+    {id:'capmetro-transit-store',name:'CapMetro Transit Store',address:'1705 Guadalupe St.',phone:'512-474-1200',hours:'Confirm before visiting',help:'Student transit IDs and trip information. Youth 18 and younger may ride free; confirm ID requirements.'}
   ]}
 ];
 
@@ -68,6 +68,7 @@ function updateMap(){
   const encoded = encodeURIComponent(destination);
   document.querySelector('#map-frame').src = `https://maps.google.com/maps?q=${encoded}&output=embed`;
   document.querySelector('#directions-link').href = `https://www.google.com/maps/dir/?api=1&destination=${encoded}`;
+  document.querySelector('#map-link').href=`https://www.google.com/maps/search/?api=1&query=${encoded}`;
   document.querySelector('#map-details').innerHTML = `<strong>${item.name}</strong><br>${item.address}<br>${phoneMarkup(item.phone)}${item.extra?`<br>${linkedPhoneNote(item.extra)}`:''}`;
 }
 document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{

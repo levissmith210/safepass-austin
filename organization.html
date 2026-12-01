@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193e50">
+  <meta name="description" content="Join SafePass or report a change to an Austin resource listing.">
+  <title>Join or update SafePass | Austin youth resource guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="guidance.css">
+  <link rel="stylesheet" href="interactions.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SafePass home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4 34 10v10c0 9-5.7 14-14 17C11.7 34 6 29 6 20V10L20 4Z"/><path d="m13 20 5 5 10-11"/></svg></span>
+      <span><strong>SafePass</strong><small>Austin youth resource guide</small></span>
+    </a>
+    <a class="header-org" href="index.html">Back to resources</a>
+    <a class="header-call" href="index.html#safety"><span aria-hidden="true">☎</span> Call for help</a>
+  </header>
+  <main id="main">
+    <section class="organization-section organization-page" aria-labelledby="organization-title">
+      <div class="organization-heading">
+        <p class="eyebrow">For organizations and community members</p>
+        <h1 id="organization-title">Join SafePass or update a resource.</h1>
+        <p>Use this page if your organization wants to be included in SafePass, or if you’ve noticed that information on a listing needs to be corrected or updated.</p>
+      </div>
+      <form class="organization-form" id="organization-form">
+        <h2 class="org-form-title" id="request">Send a request</h2>
+        <fieldset class="org-audience-choice">
+          <legend>I am submitting as</legend>
+          <label><input type="radio" name="audience" value="organization" checked> An organization</label>
+          <label><input type="radio" name="audience" value="individual"> An individual</label>
+        </fieldset>
+        <div class="org-field" id="org-organization-field"><label for="org-name">Organization name</label><input id="org-name" name="organization" autocomplete="organization"></div>
+        <div class="org-field"><label for="org-contact">Your name <span id="contact-required-label">(required)</span></label><input id="org-contact" name="contact_name" autocomplete="name" required></div>
+        <div class="org-field"><label for="org-email">Email address <span id="email-required-label">(required)</span></label><input id="org-email" name="contact_email" type="email" autocomplete="email" required></div>
+        <div class="org-field" id="org-phone-field"><label for="org-phone">Work phone (optional)</label><input id="org-phone" name="contact_phone" type="tel" autocomplete="tel"></div>
+        <div class="org-field" id="org-website-field"><label for="org-website">Organization website (optional)</label><input id="org-website" name="website" type="url" placeholder="https://"></div>
+        <div class="org-field"><label for="org-request">What would you like to do?</label><select id="org-request" name="request_type" required></select></div>
+        <div class="org-field org-field-wide"><label for="org-service">Resource and update details</label><textarea id="org-service" name="service_details" rows="6" placeholder="Name the resource and share the public information to add or correct, such as address, phone number, hours, or services. If you know when it changed, include that too."></textarea></div>
+        <p class="org-privacy-note">Please don’t include personal information about young people. Submitting opens an email draft; this website does not send or store your information.</p>
+        <div class="org-form-actions"><button class="button button-dark" type="submit">Prepare email request</button><span class="org-submit-status" id="org-submit-status" role="status" aria-live="polite"></span></div>
+        <a class="org-email-draft" id="org-email-draft" hidden>Open the prepared email draft</a>
+      </form>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4 34 10v10c0 9-5.7 14-14 17C11.7 34 6 29 6 20V10L20 4Z"/><path d="m13 20 5 5 10-11"/></svg></span><span><strong>SafePass</strong><small>Austin youth resource guide</small></span></a><a href="index.html#resources">View resource listings</a></footer>
+  <script src="organization.js"></script>
+</body>
+</html>

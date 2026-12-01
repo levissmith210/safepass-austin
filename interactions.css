@@ -15,3 +15,37 @@
 .flip-hint{margin-top:auto;padding-top:12px;font-size:13px}
 .flashcard-back .card-copy{font-size:clamp(16px,1.6vw,18px)}
 @media(max-width:620px){.flashcard-inner,.flashcard-face{min-height:350px}.flashcard-face{padding:22px 20px;gap:12px}.card-title{font-size:25px}.card-copy,.flashcard-back .card-copy{font-size:17px;line-height:1.45}}
+.site-header{gap:12px}
+.header-org{margin-left:auto;padding:8px 13px;border:1px solid #b8d4cd;border-radius:999px;background:#eaf5f1;color:var(--navy);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.header-org:hover{background:#e0f0e9}
+.header-call{white-space:nowrap}
+.organization-section{padding:52px max(7vw,28px);background:#eef3f2}
+.organization-page{min-height:calc(100vh - 150px)}
+.organization-page .organization-heading h1{font:800 clamp(30px,3.4vw,40px)/1.1 Manrope,sans-serif;letter-spacing:-1px;margin:0 0 10px;color:var(--ink)}
+.org-form-title{grid-column:1/-1;font:700 21px Manrope,sans-serif;margin:0;color:var(--navy)}
+.org-audience-choice{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 20px;margin:0;padding:12px 14px;border:1px solid #dce4e6;border-radius:10px}
+.org-audience-choice legend{padding:0 5px;font-size:14px;font-weight:700}
+.org-audience-choice label{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+.org-audience-choice input{accent-color:var(--navy)}
+.organization-form [hidden]{display:none!important}
+.organization-heading,.organization-contact-note,.organization-form{max-width:960px;margin-left:auto;margin-right:auto}
+.organization-heading h2{font:800 clamp(30px,3.4vw,40px)/1.1 Manrope,sans-serif;letter-spacing:-1px;margin:0 0 10px;color:var(--ink)}
+.organization-heading>p:last-child{max-width:650px;margin:0;color:var(--muted)}
+.organization-contact-note{margin-top:22px;padding:15px 18px;background:#e0f0e9;border-left:4px solid #0e7655;border-radius:10px;color:#234d40}
+.organization-contact-note strong{font-size:15px}
+.organization-contact-note p{margin:3px 0 0;font-size:14px}
+.organization-contact-note a{font-weight:700;color:#135c48}
+.organization-form{margin-top:18px;padding:22px;background:#fff;border:1px solid #dce4e6;border-radius:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;box-shadow:0 8px 24px rgba(22,50,61,.05)}
+.org-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.org-field label{font-size:14px;font-weight:700;color:var(--ink)}
+.org-field input,.org-field select,.org-field textarea{width:100%;min-width:0;border:1px solid #cbd8da;border-radius:9px;background:#fff;color:var(--ink);padding:10px 12px;font:inherit}
+.org-field textarea{resize:vertical;min-height:126px;line-height:1.45}
+.org-field input::placeholder,.org-field textarea::placeholder{color:#718187;opacity:1}
+.org-field-wide,.org-privacy-note,.org-form-actions,.org-email-draft{grid-column:1/-1}
+.org-privacy-note{margin:0;color:var(--muted);font-size:13px}
+.org-form-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.org-submit-status{color:#35534a;font-size:14px}
+.org-email-draft{font-weight:700;color:var(--navy)}
+.org-field input:focus-visible,.org-field select:focus-visible,.org-field textarea:focus-visible{outline:3px solid #60b6a0;outline-offset:2px}
+@media(max-width:620px){.site-header{padding:0 12px;gap:7px}.brand{gap:7px}.brand-mark{width:35px;height:35px;flex-basis:35px}.brand strong{font-size:16px}.brand small{display:none}.header-org{font-size:12px;padding:7px 8px}.header-call{font-size:12px;padding:7px 8px}.header-call span{font-size:15px;margin-right:3px}.organization-section{padding:38px 18px}.organization-contact-note{padding:13px 14px}.organization-form{padding:17px;grid-template-columns:1fr;gap:13px}.org-audience-choice{grid-column:1}.org-field-wide,.org-privacy-note,.org-form-actions,.org-email-draft,.org-form-title{grid-column:1}.org-form-actions .button{width:100%}}
+@media(max-width:380px){.header-org{font-size:10px;padding:6px 6px}.header-call{font-size:10px;padding:6px}.brand{gap:5px}.brand strong{font-size:15px}.site-header{padding:0 8px;gap:5px}}
